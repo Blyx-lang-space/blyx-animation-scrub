@@ -2,7 +2,9 @@
 
 Fence asynchronous preview callbacks to the most recently selected animation frame.
 
-Interactive software, games and device clients · framework · 0.1.1
+Interactive software, games and device clients · framework · 0.1.2
+
+Framework bird: Rainbow lorikeet.
 
 ## Drive the workflow
 
@@ -32,10 +34,10 @@ blyxc native-run main.blyx -- seek 4 seek 7 loaded 7 play 0 pause 9
 ## Try the published project
 
 ```sh
-nest demo animation_scrub@0.1.1
+nest demo animation_scrub@0.1.2
 blyxc native-run animation_scrub-demo/main.blyx
 ```
 
-Install with `nest add animation_scrub@0.1.1` and import `vendor::animation_scrub::animation_scrub`.
+Install with `nest add animation_scrub@0.1.2` and import `vendor::animation_scrub::animation_scrub`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)

@@ -2,7 +2,7 @@
   "name": "blyx-animation-scrub",
   "displayName": "Animation Scrub for Blyx",
   "publisher": "RahulChaube",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Fence asynchronous preview callbacks to the most recently selected animation frame.",
   "license": "MIT",
   "engines": {
