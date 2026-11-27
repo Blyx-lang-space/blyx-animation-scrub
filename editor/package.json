@@ -1,0 +1,28 @@
+{
+  "name": "blyx-animation-scrub",
+  "displayName": "Animation Scrub for Blyx",
+  "publisher": "RahulChaube",
+  "version": "0.1.1",
+  "description": "Fence asynchronous preview callbacks to the most recently selected animation frame.",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Snippets"
+  ],
+  "icon": "icon.png",
+  "homepage": "https://nest.blyx-lang.space/packages/animation_scrub.html",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rahulchaube1/blyx-animation-scrub.git"
+  },
+  "contributes": {
+    "snippets": [
+      {
+        "language": "blyx",
+        "path": "./snippets.json"
+      }
+    ]
+  }
+}

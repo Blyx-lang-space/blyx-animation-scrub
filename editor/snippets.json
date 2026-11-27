@@ -1,0 +1,27 @@
+{
+  "animation_scrub_start": {
+    "prefix": "animation_scrub_start",
+    "body": "animation_scrub_start()",
+    "description": "Animation Scrub \u00b7 Fence asynchronous preview callbacks to the most recently selected animation frame."
+  },
+  "animation_scrub_step": {
+    "prefix": "animation_scrub_step",
+    "body": "animation_scrub_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Animation Scrub \u00b7 Fence asynchronous preview callbacks to the most recently selected animation frame."
+  },
+  "animation_scrub_command": {
+    "prefix": "animation_scrub_command",
+    "body": "animation_scrub_command(${1:snapshot})",
+    "description": "Animation Scrub \u00b7 Fence asynchronous preview callbacks to the most recently selected animation frame."
+  },
+  "animation_scrub_replay": {
+    "prefix": "animation_scrub_replay",
+    "body": "animation_scrub_replay(${1:events}, ${2:values})",
+    "description": "Animation Scrub \u00b7 Fence asynchronous preview callbacks to the most recently selected animation frame."
+  },
+  "Import animation_scrub": {
+    "prefix": "use_animation_scrub",
+    "body": "use vendor::animation_scrub::animation_scrub;",
+    "description": "Import the installed Animation Scrub module"
+  }
+}
