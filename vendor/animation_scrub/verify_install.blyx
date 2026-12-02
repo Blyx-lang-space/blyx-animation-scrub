@@ -1,0 +1,14 @@
+use std::cli;
+use std::text;
+use verification;
+
+fn main() {
+    let failed = animation_scrub_verify_install();
+    if failed != 0 {
+        stderr_line("animation_scrub: installation check failed");
+        stderr_line(int_text(failed));
+        stderr_line(animation_scrub_check_name(failed));
+        process_exit(1);
+    }
+    println!("animation_scrub: installation checks passed");
+}

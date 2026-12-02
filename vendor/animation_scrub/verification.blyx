@@ -1,0 +1,63 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use animation_scrub;
+
+pub fn animation_scrub_verify_install() -> i64 {
+    let mut state = animation_scrub_start();
+    state = animation_scrub_step(state, "seek", 4.0);
+    if (animation_scrub_command(state)) != "request_frame" { return 1; }
+    state = animation_scrub_step(state, "seek", 7.0);
+    if (animation_scrub_command(state)) != "supersede_frame" { return 2; }
+    state = animation_scrub_step(state, "loaded", 4.0);
+    if (animation_scrub_command(state)) != "reject" { return 3; }
+    state = animation_scrub_step(state, "loaded", 7.0);
+    if (animation_scrub_command(state)) != "draw_frame" { return 4; }
+    state = animation_scrub_step(state, "play", 0.0);
+    if (animation_scrub_command(state)) != "resume_timeline" { return 5; }
+    state = animation_scrub_step(state, "pause", 9.0);
+    if (animation_scrub_command(state)) != "freeze_frame" { return 6; }
+    if (len(animation_scrub_step([], "bad", 0.0))) != 0 { return 7; }
+    if (animation_scrub_command(animation_scrub_step(animation_scrub_start(), "unrecognized", 0.0))) != "reject" { return 8; }
+    if (len(animation_scrub_replay(args_new(), [1]))) != 0 { return 9; }
+    let mut events = args_new();
+    events = args_push(events, "seek");
+    events = args_push(events, "seek");
+    events = args_push(events, "loaded");
+    events = args_push(events, "play");
+    events = args_push(events, "pause");
+    if (animation_scrub_command(animation_scrub_replay(events, [4, 7, 7, 0, 9]))) != "freeze_frame" { return 10; }
+    let branch_0 = animation_scrub_step([0, 0, 0], "seek", 0.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 0.0 && animation_scrub_command(branch_0) == "request_frame") != true { return 11; }
+    let branch_1 = animation_scrub_step([1, 0, 0], "seek", 1.0);
+    if (at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && animation_scrub_command(branch_1) == "supersede_frame") != true { return 12; }
+    let branch_2 = animation_scrub_step([1, 0, 0], "loaded", 0.0);
+    if (at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && animation_scrub_command(branch_2) == "draw_frame") != true { return 13; }
+    let branch_3 = animation_scrub_step([2, 0, 0], "seek", 1.0);
+    if (at(branch_3, 0) == 1.0 && at(branch_3, 1) == 1.0 && animation_scrub_command(branch_3) == "request_frame") != true { return 14; }
+    let branch_4 = animation_scrub_step([2, 0, 0], "play", 0.0);
+    if (at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && animation_scrub_command(branch_4) == "resume_timeline") != true { return 15; }
+    let branch_5 = animation_scrub_step([3, 0, 0], "pause", 0.0);
+    if (at(branch_5, 0) == 2.0 && at(branch_5, 1) == 0.0 && animation_scrub_command(branch_5) == "freeze_frame") != true { return 16; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn animation_scrub_check_name(code: i64) -> str {
+    if code == 1 { return "seek 4.0: request_frame"; }
+    if code == 2 { return "seek 7.0: supersede_frame"; }
+    if code == 3 { return "loaded 4.0: reject"; }
+    if code == 4 { return "loaded 7.0: draw_frame"; }
+    if code == 5 { return "play 0.0: resume_timeline"; }
+    if code == 6 { return "pause 9.0: freeze_frame"; }
+    if code == 7 { return "len(animation_scrub_step([], \"bad\", 0.0))"; }
+    if code == 8 { return "animation_scrub_command(animation_scrub_step(animation_scrub_start(), \"unrecognized\", 0.0))"; }
+    if code == 9 { return "len(animation_scrub_replay(args_new(), [1]))"; }
+    if code == 10 { return "animation_scrub_command(animation_scrub_replay(events, [4, 7, 7, 0, 9]))"; }
+    if code == 11 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 0.0 && animation_scrub_command(branch_0) == \"request_frame\""; }
+    if code == 12 { return "at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && animation_scrub_command(branch_1) == \"supersede_frame\""; }
+    if code == 13 { return "at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && animation_scrub_command(branch_2) == \"draw_frame\""; }
+    if code == 14 { return "at(branch_3, 0) == 1.0 && at(branch_3, 1) == 1.0 && animation_scrub_command(branch_3) == \"request_frame\""; }
+    if code == 15 { return "at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && animation_scrub_command(branch_4) == \"resume_timeline\""; }
+    if code == 16 { return "at(branch_5, 0) == 2.0 && at(branch_5, 1) == 0.0 && animation_scrub_command(branch_5) == \"freeze_frame\""; }
+    ""
+}
